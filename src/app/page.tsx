@@ -4,6 +4,7 @@ import { CertificatesScroll } from "@/components/ui/certificates-scroll";
 import { ClientsSection } from "@/components/ui/clients-section";
 import { LampDemo } from "@/components/ui/lamp";
 import { OurWorksSection } from "@/components/ui/our-works-section";
+import { ContactSection } from "@/components/ui/contact-section";
 import { ScrollRefresh } from "@/components/ui/scroll-refresh";
 
 /**
@@ -38,6 +39,11 @@ export default function HomePage() {
 
       <div className="relative z-20">
         <OurWorksSection />
+      </div>
+
+      {/* Contact - pinned, revealed heading -> phone -> locations. */}
+      <div className="relative z-20">
+        <ContactSection />
       </div>
 
       {/* Settles every pinned trigger once the full page has mounted. */}

@@ -111,7 +111,9 @@ export function LogoCloud({
           className="mt-4 h-px w-24 bg-gradient-to-r from-transparent via-white/40 to-transparent"
         />
 
-        <ul className="mt-8 grid w-full grid-cols-2 gap-2 sm:mt-10 sm:gap-2.5 md:grid-cols-4 lg:grid-cols-6 lg:gap-3">
+        {/* 3 columns on mobile, not 2: at 17 logos a 2-col grid is 9 rows,
+            which overflowed the pinned h-screen panel on small phones. */}
+        <ul className="mt-6 grid w-full grid-cols-3 gap-1.5 sm:mt-8 sm:gap-2.5 md:grid-cols-4 lg:mt-10 lg:grid-cols-6 lg:gap-3">
           {logos.map((logo) => (
             <li
               key={logo.id ?? logo.name}
@@ -121,7 +123,7 @@ export function LogoCloud({
                 logo.logo
                   ? // Client marks are full-colour and mostly dark, so they sit
                     // on a light plate to stay legible on the dark theme.
-                    "overflow-hidden border-white/10 bg-white/90 p-3 hover:bg-white md:p-4"
+                    "overflow-hidden border-white/10 bg-white/90 p-2 hover:bg-white sm:p-3 md:p-4"
                   : "border-white/10 bg-white/5 px-2 py-3 backdrop-blur hover:border-white/20 hover:bg-white/10 sm:px-3 sm:py-4"
               )}
             >
@@ -133,7 +135,7 @@ export function LogoCloud({
                   decoding="async"
                   loading="lazy"
                   className={cn(
-                    "h-12 max-h-14 w-auto max-w-full object-contain md:h-14",
+                    "h-8 max-h-14 w-auto max-w-full object-contain sm:h-12 md:h-14",
                     logo.scale,
                     logo.className
                   )}
