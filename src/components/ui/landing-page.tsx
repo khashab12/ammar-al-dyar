@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-import Globe from "@/components/ui/globe";
 import { PinnedTextReveal } from "@/components/ui/pinned-reveal";
 import { ServicesScrollReveal } from "@/components/ui/services-scroll";
 import { registerScrollTrigger } from "@/lib/scroll";
@@ -284,7 +283,25 @@ function ScrollGlobe({
         style={{ filter: `opacity(${activeSection === sections.length - 1 ? 0.4 : 0.85})` }}
       >
         <div className="scale-75 sm:scale-90 lg:scale-100">
-          <Globe />
+          {/* Same box the Globe occupied - a 250px square centred in a
+              full-height flex wrapper - so the existing GSAP scale values
+              (0.9 - 2.0) land identically.
+
+              Rotation lives in the video itself and loops on its own clock, so
+              it keeps spinning while the page is idle. GSAP only drives the
+              wrapper above (position + scale); the two never touch. */}
+          <div className="flex h-screen items-center justify-center">
+            <video
+              src="/videos/logo.webm"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              className="h-[250px] w-[250px] shrink-0 object-contain"
+            />
+          </div>
         </div>
       </div>
 
