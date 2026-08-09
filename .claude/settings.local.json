@@ -60,7 +60,9 @@
       "Bash(node -p \"const e=require\\('./node_modules/shadcn/package.json'\\).exports; Object.keys\\(e\\).filter\\(k=>k.includes\\('css'\\)||k.includes\\('*'\\)\\).join\\(', '\\)||'no css export'\")",
       "Bash(node -p \"Object.keys\\(require\\('./package.json'\\).dependencies\\).join\\(', '\\)\")",
       "Bash(node -p \"require\\('./node_modules/shadcn/package.json'\\).exports['./tailwind.css']\")",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git -c core.autocrlf=false commit -q -m ' *)",
+      "Bash(echo \"exit: $?\")"
     ]
   }
 }

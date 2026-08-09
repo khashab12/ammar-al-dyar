@@ -169,7 +169,10 @@ export function ScrollPortraitWall({
     <section
       ref={root}
       aria-label={typeof title === "string" ? title : undefined}
-      className={cn("relative w-full bg-background text-foreground", className)}
+      // bg-transparent, deliberately: an opaque background here cut a hard
+      // horizontal line across the page and hid the fixed globe behind it.
+      // Keeping it transparent lets the globe and page gradient run through.
+      className={cn("relative w-full bg-transparent text-foreground", className)}
     >
       {/* Scroll hint, lower-centre of the first screen, fading on scroll */}
       <div
