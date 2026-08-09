@@ -3,7 +3,7 @@ import { WhySection } from "@/components/ui/why-section";
 import { CertificatesScroll } from "@/components/ui/certificates-scroll";
 import { ClientsSection } from "@/components/ui/clients-section";
 import { LampDemo } from "@/components/ui/lamp";
-import { OurWorksSection } from "@/components/ui/our-works-section";
+import WorksAndContactSection from "@/components/ui/works-and-contact";
 import { ScrollRefresh } from "@/components/ui/scroll-refresh";
 
 /**
@@ -36,8 +36,9 @@ export default function HomePage() {
         <LampDemo />
       </div>
 
+      {/* Selected Works -> Contact, one pinned sequence. */}
       <div className="relative z-20">
-        <OurWorksSection />
+        <WorksAndContactSection />
       </div>
 
       {/* Settles every pinned trigger once the full page has mounted. */}
